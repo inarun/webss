@@ -40,17 +40,16 @@
       "id": "professional-experience",
       "entries": [
         {
-          "role": "Director of Technology – Board Member",
+          "role": "Board Member · Director of Technology · Co-Chair, Advocacy & Government Affairs",
           "dates": "Jul 2023 – Present",
-          "org": "United Nations Association, Orange County",
-          "note": "Elected Board Member, Jan 2026 – Present",
+          "org": "United Nations Association of the USA, Orange County Chapter, Irvine, CA",
+          "note": "Board, Jan 2026; Advocacy & Government Affairs Co-Chair, Dec 2026",
           "bullets": [
+            "Co-chair the chapter’s advocacy and government affairs program, leading outreach to Orange County’s congressional delegation on U.S. funding for and engagement with the United Nations",
             "Redesigned the chapter’s Squarespace site (una-oc.org) with the Board President and fellow Directors, refreshing the layout and UI with custom CSS, reorganizing site content, and featuring upcoming events on the homepage",
             "Set up an automated email sign-up form and integrated it across the website to grow the mailing list",
-            "Administer the chapter’s Google Workspace, managing organizational email accounts and shared drive infrastructure",
-            "Run the chapter’s email marketing and event promotion, including member communications and flyer distribution",
+            "Administer the chapter’s Google Workspace, email marketing and Eventbrite registration, including member data and the transfer of event revenue",
             "Lead AV and technical operations for in-person and hybrid events, including Zoom setup and speaker presentations, for high-profile events such as the UN Day Gala and UN Human Rights Day (2023–25) with 40–150 participants",
-            "Manage event registration and member data, including Eventbrite ticketing, RSVP tracking, and transfer of event revenue to the organization",
             "Coordinate community engagement events on global affairs, sustainability, and international policy, including the 2024 UNA-OC Women’s Day event and the Annual Great American Write-In",
             "Supervise and mentor an intern"
           ],
@@ -150,5 +149,5 @@
       ]
     }
   ],
-  "updated": "2026-09-25"
+  "updated": "2026-12-12"
 }
