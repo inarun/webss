@@ -224,7 +224,7 @@ a:hover { color: var(--accent-hover); }
 .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
 /* ─── LINKS ─── */
-.links-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; max-width: 340px; margin: 0 auto; }
+.links-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; max-width: 340px; margin: 2.5rem auto 0; }
 /* the icon is pinned so labels of any length centre on one axis down the stack */
 .links-list .btn { position: relative; width: 100%; max-width: none; justify-content: center; padding: 0.95rem 3rem; font-size: 0.85rem; }
 .links-list .btn svg { position: absolute; left: 1.5rem; top: 50%; margin-top: -8px; }
