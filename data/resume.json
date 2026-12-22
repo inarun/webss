@@ -163,25 +163,61 @@
       "skills": []
     },
     {
+      "title": "Selected Technical Projects",
+      "id": "technical-projects",
+      "entries": [
+        {
+          "role": "Custom AI Infrastructure & Multi-Agent Systems",
+          "dates": "",
+          "org": "Independent Project · Systems Architecture & AI Governance",
+          "note": "",
+          "bullets": [
+            "Designed and deployed a self-hosted AI stack that routes research, software development and review tasks to specialized agents across multiple language models",
+            "Integrated persistent memory and document search so agents can retrieve prior decisions and project records across sessions",
+            "Defined access permissions for each agent and separated software development from security review, with human approval required for publication"
+          ],
+          "links": {},
+          "coursework": ""
+        },
+        {
+          "role": "Lifting Ledger",
+          "dates": "",
+          "org": "iPhone & Apple Watch · Product Design & Development",
+          "note": "",
+          "bullets": [
+            "Built a workout tracker for iPhone and Apple Watch using AI-assisted development tools and distributed beta builds through TestFlight",
+            "Designed a feature that lets users ask follow-up questions about their training history and compare results across time periods"
+          ],
+          "links": {},
+          "coursework": ""
+        }
+      ],
+      "skills": []
+    },
+    {
       "title": "Skills & Competencies",
       "id": "skills-competencies",
       "entries": [],
       "skills": [
         {
           "label": "Policy & Legal Research",
-          "items": "Policy Analysis, Legislative Analysis, Legal Research, Policy Writing, Environmental Impact Assessment"
+          "items": "Policy Analysis, Legislative Analysis, Legal Research, Policy Writing, Source Verification, Environmental Impact Assessment"
         },
         {
           "label": "Data & Spatial Analysis",
           "items": "Quantitative Analysis, Data Visualization, Geographic Information Systems, Remote Sensing, ArcGIS, QGIS"
         },
         {
-          "label": "Applied AI & Automation",
-          "items": "AI-Assisted Research, Source Verification, Workflow Automation, AI-Assisted Software Development"
+          "label": "Artificial Intelligence & Systems Integration",
+          "items": "Multi-Agent Orchestration, LLM Deployment, Model Routing, Workflow Automation, API Integration, Semantic Retrieval, AI-Assisted Software Development"
         },
         {
-          "label": "Technology & Systems",
-          "items": "Python, C, Google Workspace Administration, Microsoft Office, Squarespace, CSS, Platform Integration"
+          "label": "Infrastructure & Administration",
+          "items": "Linux, Self-Hosted Services, Google Workspace Administration, Network Access Controls, Git, GitHub"
+        },
+        {
+          "label": "Programming & Software",
+          "items": "Python, C, CSS, Microsoft Office, Squarespace"
         },
         {
           "label": "Communications & Leadership",

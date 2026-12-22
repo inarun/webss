@@ -29,6 +29,7 @@ LINKS = ROOT / "data" / "resume-links.json"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 
+PROJECT_SECTIONS = {"research-analysis", "technical-projects"}
 SITE = "https://nusayb.me"
 PERSON_ID = f"{SITE}/#nusayb"
 GITHUB = "https://github.com/inarun"
@@ -82,6 +83,8 @@ def _blocks(body, rels):
 
 
 def _slug(title):
+    if title.lower() == "selected technical projects":
+        return "technical-projects"
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
 
@@ -145,7 +148,7 @@ def parse_docx(path):
                 entry["links"].update((t, url) for t, url in payload["anchors"] if t)
             continue
 
-        if "\t" in text or (section["id"] == "research-analysis" and payload["runs"][0][0]):                                    # role + dates row
+        if "\t" in text or (section["id"] in PROJECT_SECTIONS and payload["runs"][0][0]):                                    # role + dates row
             parts = [p.strip() for p in text.split("\t") if p.strip()]
             entry = {"role": parts[0], "dates": parts[1] if len(parts) > 1 else "",
                      "org": "", "note": "", "bullets": [], "links": {}, "coursework": ""}
@@ -374,7 +377,7 @@ def render_jsonld(data, links):
     for sec in data["sections"]:
         education = "education" in sec["id"]
         for entry in sec["entries"]:
-            if sec["id"] == "research-analysis" or not entry["org"]:
+            if sec["id"] in PROJECT_SECTIONS or not entry["org"]:
                 continue
             start, end, ongoing = date_bounds(entry["dates"])
             url, kind = org_link(entry["org"], orgs)
@@ -470,7 +473,7 @@ def validate(data, links):
     if not data["basics"].get("linkedin"):
         warnings.append("no LinkedIn link found in the contact line")
 
-    research = [e for sec in sections if sec["id"] == "research-analysis" for e in sec["entries"]]
+    research = [e for sec in sections if sec["id"] in PROJECT_SECTIONS for e in sec["entries"]]
     for e in entries:
         for field in ("role", "org", "dates"):
             if field == "org" and e["role"].startswith("Paralegal Certificate"):
