@@ -11,14 +11,12 @@
       "id": "education",
       "entries": [
         {
-          "role": "Paralegal Certificate (ABA-Approved)",
-          "dates": "Jun 2026 – Expected Mar 2027",
-          "org": "University of California, Irvine, Division of Continuing Education",
+          "role": "Paralegal Certificate (In progress)",
+          "dates": "Jun 2026 – Present",
+          "org": "",
           "note": "",
           "bullets": [
-            "Completing a 30-unit, ABA-approved program in California paralegal practice; 8 units completed in the first term",
-            "Applying electronic legal research platforms and case management tools used in California practice",
-            "Extending prior policy research and legislative analysis experience toward substantive legal work"
+            "Developing practical proficiency in legal research, electronic research platforms and case management systems used in California legal practice"
           ],
           "links": {},
           "coursework": "Legal Research, Fundamentals of the Paralegal Profession, Ethics for the Paralegal"
@@ -28,9 +26,12 @@
           "dates": "Sept 2021 – Aug 2024",
           "org": "University of California, Irvine",
           "note": "",
-          "bullets": [],
+          "bullets": [
+            "Policy & Public Affairs: Environmental Law & Policy, Urban Design Policy, Urban Politics & Policy, Poverty & Inequality, Food & Water Systems",
+            "Quantitative & Technical: Environmental Data Science, Remote Sensing, Geographic Information Systems (ArcGIS, QGIS)"
+          ],
           "links": {},
-          "coursework": "Environmental Law & Policy, Urban Design Policy, Food & Water Systems, Poverty & Inequality, Urban Politics & Policy, Remote Sensing, Environmental Data Science, GIS Software (ArcGIS, QGIS)"
+          "coursework": ""
         }
       ],
       "skills": []
@@ -40,23 +41,22 @@
       "id": "professional-experience",
       "entries": [
         {
-          "role": "Board Member · Director of Technology · Co-Chair, Advocacy & Government Affairs",
-          "dates": "Jul 2023 – Present",
+          "role": "Director of Technology · Elected Board Member",
+          "dates": "Jan 2026 – Present",
           "org": "United Nations Association of the USA, Orange County Chapter, Irvine, CA",
-          "note": "Board, Jan 2026; Advocacy & Government Affairs Co-Chair, Dec 2026",
+          "note": "Volunteer with the chapter since July 2023",
           "bullets": [
-            "Co-chair the chapter’s advocacy and government affairs program, leading outreach to Orange County’s congressional delegation on U.S. funding for and engagement with the United Nations",
-            "Redesigned the chapter’s Squarespace site (una-oc.org) with the Board President and fellow Directors, refreshing the layout and UI with custom CSS, reorganizing site content, and featuring upcoming events on the homepage",
-            "Set up an automated email sign-up form and integrated it across the website to grow the mailing list",
-            "Administer the chapter’s Google Workspace, email marketing and Eventbrite registration, including member data and the transfer of event revenue",
-            "Lead AV and technical operations for in-person and hybrid events, including Zoom setup and speaker presentations, for high-profile events such as the UN Day Gala and UN Human Rights Day (2023–25) with 40–150 participants",
-            "Coordinate community engagement events on global affairs, sustainability, and international policy, including the 2024 UNA-OC Women’s Day event and the Annual Great American Write-In",
-            "Supervise and mentor an intern"
+            "Administer Google Workspace and provide account support to the board. Created a shared calendar so directors can track programs, speakers and registration details in one place",
+            "Redesigned una-oc.org to highlight upcoming programs and integrated the site with Constant Contact to automate mailing list sign-ups",
+            "Set the publicity schedule for chapter programs and coordinate weekly email announcements with website updates and Eventbrite registration",
+            "Designed an AI-assisted workflow to prepare event announcements and registration drafts for review before publication",
+            "As a chapter volunteer, led technical production for in-person and hybrid events with 40–150 participants, including the UN Day Gala and Human Rights Day"
           ],
           "links": {
             "una-oc.org": "https://www.una-oc.org/"
           },
-          "coursework": ""
+          "coursework": "",
+          "summary": "Independently run the chapter’s IT operations and manage the digital channels through which members and the public discover, register for and attend chapter programs."
         },
         {
           "role": "Associate",
@@ -64,8 +64,8 @@
           "org": "In-N-Out",
           "note": "",
           "bullets": [
-            "Deliver high-quality customer service in a fast-paced environment while maintaining strict adherence to food safety standards",
-            "Collaborate with team members to ensure smooth operations during peak hours, consistently meeting performance expectations"
+            "Deliver customer service in a high-volume restaurant, maintaining order accuracy and following food safety standards",
+            "Coordinate with team members across stations to keep service moving during peak hours"
           ],
           "links": {},
           "coursework": ""
@@ -76,9 +76,9 @@
           "org": "The Kennedy Commission",
           "note": "",
           "bullets": [
-            "Synthesized diverse datasets to analyze policy impact, generating insights crucial for organizational decision-making on affordable housing issues",
-            "Prepared comprehensive policy reports presenting findings and recommendations to support informed legislative discussions",
-            "Created data visualizations for presentation to public officials and local stakeholders, translating complex data into actionable intelligence"
+            "Combined data from multiple sources to assess affordable housing policy and inform the Commission’s recommendations",
+            "Authored policy reports translating research findings into recommendations for legislative discussions",
+            "Developed data visualizations to communicate housing policy findings to public officials and community stakeholders"
           ],
           "links": {},
           "coursework": ""
@@ -89,8 +89,8 @@
           "org": "UC Irvine, Student Center & Event Services",
           "note": "",
           "bullets": [
-            "Led crews of up to 20 staff members, orchestrating large-scale events for gatherings of up to 1,500 participants",
-            "Assumed full operational responsibility for professional audio-visual services during morning, evening, and weekend shifts in the absence of career staff"
+            "Supervised crews of up to 20 staff members at university events accommodating up to 1,500 attendees",
+            "Assumed independent responsibility for audiovisual operations on morning, evening and weekend shifts when career staff were off duty"
           ],
           "links": {},
           "coursework": ""
@@ -101,7 +101,7 @@
           "org": "Macy’s Inc.",
           "note": "",
           "bullets": [
-            "Assisted customers with product selection and transactions while meeting sales goals in a fast-paced retail environment"
+            "Provided personalized product recommendations, processed customer transactions and met sales targets"
           ],
           "links": {},
           "coursework": ""
@@ -114,14 +114,47 @@
       "id": "research-analysis",
       "entries": [
         {
-          "role": "Undergraduate Researcher",
-          "dates": "Jun 2020 – Jul 2024",
-          "org": "University of California, Irvine & UNDP",
+          "role": "Trust, Verification, and SDG 16",
+          "dates": "Sept 19, 2026",
+          "org": "Independent Research & Presentation · United Nations Association of the USA, Orange County Chapter",
           "note": "",
           "bullets": [
-            "California Rainfall Anomalies: Analyzed the interplay between anomalous weather events, temperature fluctuations, and statewide precipitation patterns",
-            "Gulf of Mexico Sea Temperature Study: Utilized data from USGS, NASA OceanColor, and EarthDATA to examine the correlation between sea surface temperature and chlorophyll-a concentration",
-            "Supported research and data analysis on the Fourth Industrial Revolution and AI’s potential impact on multilateral development policy at the UNDP Seoul Policy Center"
+            "Conducted independent research on institutional accountability and public trust under United Nations Sustainable Development Goal 16",
+            "Examined how institutions verify reported results by comparing public records across cases, including USAID",
+            "Presented findings to chapter members, distinguishing measured outcomes from modeled estimates and explaining the implications of gaps in oversight"
+          ],
+          "links": {},
+          "coursework": ""
+        },
+        {
+          "role": "Artificial Intelligence & Multilateral Development Policy",
+          "dates": "",
+          "org": "UNDP Seoul Policy Center",
+          "note": "",
+          "bullets": [
+            "Supported research and data analysis examining the Fourth Industrial Revolution and the implications of artificial intelligence for international development policy and multilateral cooperation"
+          ],
+          "links": {},
+          "coursework": ""
+        },
+        {
+          "role": "California Rainfall Anomalies",
+          "dates": "",
+          "org": "University of California, Irvine",
+          "note": "",
+          "bullets": [
+            "Analyzed environmental data to examine how anomalous weather events and temperature fluctuations relate to statewide precipitation patterns"
+          ],
+          "links": {},
+          "coursework": ""
+        },
+        {
+          "role": "Gulf of Mexico Sea Surface Temperature Study",
+          "dates": "",
+          "org": "University of California, Irvine",
+          "note": "",
+          "bullets": [
+            "Analyzed satellite and environmental datasets from USGS, NASA OceanColor and Earthdata to evaluate the relationship between sea surface temperature and chlorophyll-a concentrations"
           ],
           "links": {},
           "coursework": ""
@@ -135,19 +168,27 @@
       "entries": [],
       "skills": [
         {
-          "label": "Research & Analysis",
-          "items": "Policy Research, Data Analysis, Data Visualization, Environmental Impact Assessment, Legislative Analysis"
+          "label": "Policy & Legal Research",
+          "items": "Policy Analysis, Legislative Analysis, Legal Research, Policy Writing, Environmental Impact Assessment"
         },
         {
-          "label": "Technical",
-          "items": "Python, C, GIS Software (ArcGIS, QGIS), Remote Sensing, Microsoft Suite, Google Suite"
+          "label": "Data & Spatial Analysis",
+          "items": "Quantitative Analysis, Data Visualization, Geographic Information Systems, Remote Sensing, ArcGIS, QGIS"
         },
         {
-          "label": "Professional",
-          "items": "Event Management, Team Leadership, Public Speaking, Stakeholder Engagement, Community Advocacy"
+          "label": "Applied AI & Automation",
+          "items": "AI-Assisted Research, Source Verification, Workflow Automation, AI-Assisted Software Development"
+        },
+        {
+          "label": "Technology & Systems",
+          "items": "Python, C, Google Workspace Administration, Microsoft Office, Squarespace, CSS, Platform Integration"
+        },
+        {
+          "label": "Communications & Leadership",
+          "items": "Team Supervision, Public Speaking, Stakeholder Engagement, Digital Communications, Technical Production"
         }
       ]
     }
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-21"
 }

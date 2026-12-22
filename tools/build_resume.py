@@ -140,10 +140,12 @@ def parse_docx(path):
                 entry["coursework"] = text[len(COURSEWORK_PREFIX):].strip()
             else:
                 entry["bullets"].append(text)
+                if "una-oc.org" in text:
+                    entry["links"]["una-oc.org"] = "https://www.una-oc.org/"
                 entry["links"].update((t, url) for t, url in payload["anchors"] if t)
             continue
 
-        if "\t" in text:                                    # role + dates row
+        if "\t" in text or (section["id"] == "research-analysis" and payload["runs"][0][0]):                                    # role + dates row
             parts = [p.strip() for p in text.split("\t") if p.strip()]
             entry = {"role": parts[0], "dates": parts[1] if len(parts) > 1 else "",
                      "org": "", "note": "", "bullets": [], "links": {}, "coursework": ""}
@@ -160,6 +162,8 @@ def parse_docx(path):
             entry["org"] = text
         elif entry is not None and not entry["bullets"] and not entry["note"]:
             entry["note"] = text                            # e.g. "Elected Board Member, ..."
+        elif entry and entry["note"] and not entry["bullets"] and not entry.get("summary"):
+            entry["summary"] = text
         else:
             # Nothing may be dropped silently: a paragraph with no home usually means
             # a role line lost its tab, which reattaches the bullets below it to the
@@ -324,13 +328,21 @@ def render_main(data, links):
             org, url = esc(entry["org"]), org_link(entry["org"], orgs)[0]
             org = (f'<a href="{esc(url)}" target="_blank" rel="noopener">{org}</a>'
                    if url else org)
-            a(f'                        <p class="rp-org">{org}</p>')
+            if entry["org"]:
+                a(f'                        <p class="rp-org">{org}</p>')
             if entry["note"]:
                 a(f'                        <p class="rp-note">{esc(entry["note"])}</p>')
             a('                    </div>')
-            a(f'                    <p class="rp-dates">{wrap_times(entry["dates"])}</p>')
+            if entry["dates"]:
+                a(f'                    <p class="rp-dates">{wrap_times(entry["dates"])}</p>')
             a('                </header>')
-            if entry["bullets"]:
+            if entry.get("summary"):
+                a(f'                <p style="margin-top:1rem;line-height:1.6">{esc(entry["summary"])}</p>')
+            if entry["bullets"] and sec["id"] == "education" and entry["role"].startswith("Bachelor"):
+                for course in entry["bullets"]:
+                    label, _, value = course.partition(": ")
+                    a(f'                <p class="rp-course"><span class="rp-course-label">{esc(label)}</span> {esc(value)}</p>')
+            elif entry["bullets"]:
                 # role="list" survives list-style:none, which strips list semantics in VoiceOver
                 a('                <ul class="rp-bullets" role="list">')
                 for b in entry["bullets"]:
@@ -362,6 +374,8 @@ def render_jsonld(data, links):
     for sec in data["sections"]:
         education = "education" in sec["id"]
         for entry in sec["entries"]:
+            if sec["id"] == "research-analysis" or not entry["org"]:
+                continue
             start, end, ongoing = date_bounds(entry["dates"])
             url, kind = org_link(entry["org"], orgs)
             org = {"@type": kind or ("EducationalOrganization" if education
@@ -456,10 +470,17 @@ def validate(data, links):
     if not data["basics"].get("linkedin"):
         warnings.append("no LinkedIn link found in the contact line")
 
+    research = [e for sec in sections if sec["id"] == "research-analysis" for e in sec["entries"]]
     for e in entries:
         for field in ("role", "org", "dates"):
+            if field == "org" and e["role"].startswith("Paralegal Certificate"):
+                continue
+            if field == "dates" and e in research:
+                continue
             if not e[field]:
                 errors.append(f"entry {e['role'] or '(unnamed)'!r} is missing {field}")
+        if e in research and (not e["dates"] or re.fullmatch(r"[A-Za-z]+ \d{1,2}, \d{4}", e["dates"])):
+            continue
         if not date_bounds(e["dates"])[0]:
             errors.append(f"entry {e['role']!r} has an unparseable date range {e['dates']!r}")
 
