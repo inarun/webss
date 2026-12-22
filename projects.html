@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects — Nusayb Nurani</title>
-    <meta name="description" content="Personal projects by Nusayb Nurani — Lifting Ledger, a private workout tracker for iPhone and Apple Watch, and The Study, a 3D interactive bookshelf.">
+    <meta name="description" content="Personal projects by Nusayb Nurani — Lifting Ledger, a private workout tracker for iPhone and Apple Watch, Ring Road, a walkable 3D model of the UC Irvine campus, and The Study, a 3D interactive bookshelf.">
     <link rel="canonical" href="https://nusayb.me/projects">
     <meta property="og:title" content="Projects — Nusayb Nurani">
-    <meta property="og:description" content="Lifting Ledger for iPhone and Apple Watch (in beta on TestFlight) and The Study, an interactive 3D bookshelf.">
+    <meta property="og:description" content="Lifting Ledger for iPhone and Apple Watch (in beta on TestFlight), Ring Road, a walkable 3D campus, and The Study, an interactive 3D bookshelf.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nusayb.me/projects">
     <meta property="og:image" content="https://nusayb.me/media/ledger/ledger-launch-share-1200x630.jpg?v=b48">
@@ -16,7 +16,7 @@
     <meta property="og:image:alt" content="Lifting Ledger on an iPhone and an Apple Watch, beside the words Every set, on the record.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Projects — Nusayb Nurani">
-    <meta name="twitter:description" content="Lifting Ledger for iPhone and Apple Watch (in beta on TestFlight) and The Study, an interactive 3D bookshelf.">
+    <meta name="twitter:description" content="Lifting Ledger for iPhone and Apple Watch (in beta on TestFlight), Ring Road, a walkable 3D campus, and The Study, an interactive 3D bookshelf.">
     <meta name="twitter:image" content="https://nusayb.me/media/ledger/ledger-launch-share-1200x630.jpg?v=b48">
     <meta name="theme-color" content="#f0ede7">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -29,7 +29,7 @@
         "@type": "CollectionPage",
         "name": "Projects — Nusayb Nurani",
         "url": "https://nusayb.me/projects",
-        "description": "Personal projects by Nusayb Nurani — Lifting Ledger, a private workout tracker for iPhone and Apple Watch, and The Study, a 3D interactive bookshelf.",
+        "description": "Personal projects by Nusayb Nurani — Lifting Ledger, a private workout tracker for iPhone and Apple Watch, Ring Road, a walkable 3D model of the UC Irvine campus, and The Study, a 3D interactive bookshelf.",
         "author": {
             "@type": "Person",
             "name": "Nusayb Nurani",
@@ -37,7 +37,7 @@
         },
         "mainEntity": {
             "@type": "ItemList",
-            "numberOfItems": 2,
+            "numberOfItems": 3,
             "itemListElement": [
                 {
                     "@type": "ListItem",
@@ -53,6 +53,18 @@
                 {
                     "@type": "ListItem",
                     "position": 2,
+                    "item": {
+                        "@type": "WebApplication",
+                        "name": "Ring Road",
+                        "url": "https://ringroad.nusayb.me/",
+                        "applicationCategory": "EducationalApplication",
+                        "operatingSystem": "Any",
+                        "author": { "@type": "Person", "name": "Nusayb Nurani", "url": "https://nusayb.me/" }
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
                     "item": {
                         "@type": "WebApplication",
                         "name": "The Study",
@@ -211,6 +223,21 @@
         </section>
 
         <p class="ledger-note">Lifting Ledger for iPhone, shown with sample data. Lifting Ledger is a training log, not medical advice. iPhone, Apple Watch, watchOS, App Store, and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Apple Intelligence is a trademark of Apple Inc.</p>
+        </article>
+
+        <article class="study-project" aria-labelledby="ringroad-title">
+            <div class="study-project-copy">
+                <p class="ledger-label">Walkable 3D campus</p>
+                <h2 id="ringroad-title">Ring Road</h2>
+                <p class="ledger-lede">The UC&nbsp;Irvine campus, to walk around in your browser.</p>
+                <p class="ledger-status">Built with Three.js from OpenStreetMap and USGS elevation data. Walk or bike between the buildings, read signs about the places and the housing, take a tour, and meet whoever else is online. An independent project, not affiliated with the university.</p>
+                <div class="ledger-actions">
+                    <a href="https://ringroad.nusayb.me/" class="btn btn-primary">Walk the campus &rarr;</a>
+                </div>
+            </div>
+            <a href="https://ringroad.nusayb.me/" class="study-preview" aria-label="Open Ring Road, the walkable 3D campus">
+                <img src="media/ringroad/share.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="A 3D model of the UC Irvine campus from above, with its buildings, trees and paths in evening light.">
+            </a>
         </article>
 
         <article class="study-project" aria-labelledby="study-title">
