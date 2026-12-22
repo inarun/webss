@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://nusayb.me/study/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A lamplit study with bookshelves, a fireplace and a reading stand">
+<meta property="og:image:alt" content="A study with walnut bookshelves, a fireplace and an arched stained-glass window over the desk">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Study — Nusayb Nurani">
 <meta name="twitter:description" content="Nusayb Nurani's bookshelf as a 3D study.">
@@ -67,6 +67,22 @@ html,body{margin:0;background:#0b0907;color:var(--ink);font-family:var(--sans)}
 a.btn{display:inline-block;text-decoration:none}.panel .row [hidden]{display:none}
 #lpanel h2{font-size:30px;line-height:1.04}
 .panel .lx{margin:14px 0 20px;font-size:17px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.turn{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}.turn[hidden]{display:none}
+#app.inspecting .ui>:not(#turn){visibility:hidden}
+#catalog{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-height:min(640px,calc(100dvh - 48px));padding:0;border:1px solid rgba(239,230,214,.16);border-radius:18px;background:#14100d;color:var(--ink);overflow:hidden}
+#catalog[open]{display:flex;flex-direction:column}
+#catalog::backdrop{background:rgba(8,6,5,.6)}
+#catalog header{display:flex;align-items:baseline;gap:12px;padding:20px 20px 12px}
+#catalog h2{font:600 28px/1 var(--serif);margin:0}
+#catCount{flex:1;font:400 12px/1 var(--sans);color:var(--mute)}
+#query{box-sizing:border-box;margin:0 20px 12px;padding:11px 16px;border:1px solid rgba(239,230,214,.16);border-radius:100px;background:rgba(239,230,214,.05);color:inherit;font:400 16px/1.2 var(--sans)}
+#query:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#results{overflow:auto;overscroll-behavior:contain;padding:0 10px 12px;font:400 14px/1.5 var(--sans);color:var(--mute);min-height:80px}
+#results button{display:flex;align-items:center;gap:14px;width:100%;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 19px/1.15 var(--serif);text-align:left;cursor:pointer}
+#results button:hover{background:rgba(239,230,214,.06)}#results button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#results img{width:36px;height:54px;object-fit:cover;border-radius:2px}
+#results small{display:block;margin-top:3px;font:400 12px/1.4 var(--sans);color:var(--mute)}
+#results p{margin:0;padding:8px 10px}
 .load{position:absolute;inset:0;display:grid;place-items:center;background:#0b0907;transition:opacity .9s;z-index:5}
 .load div{text-align:center;font:italic 400 21px var(--serif);color:var(--mute)}
 .load i{display:block;width:170px;height:1px;background:rgba(239,230,214,.14);margin:16px auto 0;overflow:hidden}
@@ -88,9 +104,9 @@ a.btn{display:inline-block;text-decoration:none}.panel .row [hidden]{display:non
   #app.reading .series{opacity:0;transform:translateY(14px);pointer-events:none}
   .panel{left:0;right:0;width:auto;top:auto;bottom:0;padding:52px 16px calc(14px + env(safe-area-inset-bottom));transform:translateY(24px);
     background:linear-gradient(0deg,rgba(11,9,7,.94),rgba(11,9,7,.84) 58%,rgba(11,9,7,0))}
-  .panel.on{transform:none}.panel::before{display:none}.panel h2{font-size:28px;margin:6px 0 4px}.panel .a{font-size:16px}.panel .meta{margin:8px 0 12px}#lpanel h2{font-size:24px}.panel .lx{margin:6px 0 12px;font-size:15px;-webkit-line-clamp:3}.top{gap:6px}.top .btn{padding:11px}.panel .isbn{display:none}}
-/* three buttons beside the bookshelf link on the narrowest phones */
-@media (max-width:340px){.top .btn{padding:10px 8px;font-size:11px}}
+  .panel.on{transform:none}.panel::before{display:none}.panel h2{font-size:28px;margin:6px 0 4px}.panel .a{font-size:16px}.panel .meta{margin:8px 0 12px}#lpanel h2{font-size:24px}.panel .lx{margin:6px 0 12px;font-size:15px;-webkit-line-clamp:3}.top{gap:4px}.top .btn{padding:11px 9px;font-size:11.5px}.panel .isbn{display:none}}
+/* four buttons do not fit beside the bookshelf link on small phones, so they take the row under it */
+@media (max-width:400px){.top{left:12px;right:auto;top:calc(64px + env(safe-area-inset-top))}}
 @media (prefers-reduced-motion:reduce){.btn,.series{transition-property:background,border-color,color,opacity}.panel{transition:opacity .45s}.btn:hover,.brand a:hover span{transform:none}}
 </style></head>
 <body>
@@ -100,14 +116,20 @@ a.btn{display:inline-block;text-decoration:none}.panel .row [hidden]{display:non
   <noscript><style>#load{display:none}</style><div class="load"><div><p>The study needs JavaScript.</p><a href="/bookshelf">Browse the bookshelf</a></div></div></noscript>
   <div class="ui">
     <div class="brand p"><a href="/bookshelf" aria-label="Back to the bookshelf"><span aria-hidden="true">‹</span>Bookshelf</a><small>Nusayb Nurani</small><span class="hint" id="hint"></span></div>
-    <div class="top p"><button class="btn" id="bDesk" hidden>Writing</button><button class="btn" id="bView">Overview</button><button class="btn" id="bTheme">Night</button></div>
+    <div class="top p"><button class="btn" id="bFind" aria-haspopup="dialog">Catalog</button><button class="btn" id="bDesk" hidden>Writing</button><button class="btn" id="bView">Overview</button><button class="btn" id="bTheme">Night</button></div>
+    <dialog class="p" id="catalog" aria-labelledby="catTitle">
+      <header><h2 id="catTitle">Catalog</h2><span id="catCount" role="status"></span><button class="btn" id="catClose">Close</button></header>
+      <input type="search" id="query" aria-label="Search the catalog" placeholder="Title, author or series" autocomplete="off">
+      <div id="results"></div>
+    </dialog>
     <nav class="series p" id="series" aria-label="Series"></nav>
     <div class="touch-hint" id="touchHint" aria-hidden="true">Drag to look · tap a book · swipe to browse</div>
     <div class="tip" id="tip"></div>
+    <div class="turn p" id="turn" hidden><button class="btn" id="bFlip">Flip over</button><button class="btn" id="bLower">Back to stand</button></div>
     <aside class="panel p" id="panel" aria-live="polite" inert>
       <div class="k" id="pk"></div><h2 id="pt"></h2><div class="a" id="pa"></div>
       <div class="meta" id="pm"></div>
-      <div class="row"><button class="btn" id="bOpen">Open</button><button class="btn" id="bPrev" aria-label="Previous book">‹</button><button class="btn" id="bNext" aria-label="Next book">›</button><button class="btn" id="bBack">Back to shelf</button></div>
+      <div class="row"><button class="btn" id="bOpen">Open</button><button class="btn" id="bInspect">Inspect</button><button class="btn" id="bPrev" aria-label="Previous book">‹</button><button class="btn" id="bNext" aria-label="Next book">›</button><button class="btn" id="bBack">Back to shelf</button></div>
     </aside>
     <aside class="panel p" id="lpanel" aria-live="polite" inert>
       <div class="k" id="lk"></div><h2 id="lt"></h2><div class="a lx" id="lx"></div>
@@ -135,7 +157,9 @@ const TEST=window.__AUTOTEST__||null;
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NARROW=()=>matchMedia('(max-width:700px),(max-aspect-ratio:4/5)').matches;
 const SCENE=window.__SCENE__||'study';
-const ASSET=window.__ASSETS__?(n=>window.__ASSETS__[n]):(n=>`/${SCENE}/${n}`);
+// the room's files are cached for a week and only match each other, so a new bake needs a new version here
+const ASSET_V='20261221';
+const ASSET=window.__ASSETS__?(n=>window.__ASSETS__[n]):(n=>`/${SCENE}/${n}?v=${ASSET_V}`);
 // canvas lettering (spines, title pages, bookplate) is drawn once, so the faces must be ready first
 const FONTS=Promise.all(['600 40px "Cormorant Garamond"','italic 400 30px "Cormorant Garamond"','500 20px "Libre Franklin"'].map(f=>document.fonts.load(f))).catch(()=>{});
 let INSTANT=false;
@@ -143,7 +167,7 @@ let INSTANT=false;
 const CFG={
   // portrait screens open from the other corner onto a full bookcase: from the desktop corner a narrow frame holds
   // little but the chimney breast
-  study:{overview:{pos:[-1.75,1.55,-.95],look:[.75,1.15,-4.4],fov:58},overviewNarrow:{pos:[1.75,1.55,-.95],look:[-1.24,1.36,-4.01],fov:66},focusFov:40,focusDist:1.0,
+  study:{overview:{pos:[-1.75,1.55,-.95],look:[1.08,1.15,-4.13],fov:58},overviewNarrow:{pos:[1.75,1.55,-.95],look:[-1.24,1.36,-4.01],fov:66},focusFov:40,focusDist:1.0,
     orbit:{c:[0,-2.2],r:3,x:[-1.75,1.75],z:[-3.3,-.95]},focusBox:{x:[-2.06,2.06],z:[-3.76,-.64]},
     hint:'Drag to look around · click a book · <kbd>←</kbd> <kbd>→</kbd> browse · <kbd>↓</kbd> take down · <kbd>Esc</kbd> back',grade:{contrast:.04,vig:.38},
     // three coords: opening [half width,y0,y1,z]; haze box; amb = room light reaching the hearth, per variant
@@ -151,7 +175,7 @@ const CFG={
     // writing desk: the secretary stands at x 2.185 with its pigeonholes' fronts at z -4.174 and their floor at y .858.
     desk:{box:[[1.70,0,-4.40],[2.68,1.10,-3.29]],seat:{pos:[2.16,1.27,-2.92],look:[2.2,.86,-4.15],fov:46},seatNarrow:{pos:[2.16,1.36,-2.75],look:[2.2,.88,-4.15],fov:62},
       holes:[2.185-.1897,2.185+.1897,2.185+.309,2.185-.309,2.185+.4283,2.185-.4283],holeY:.858,holeZ:-4.195,probe:'c2'},
-    sunWin:{min:[2.68,.6,-3.97],max:[2.92,2.44,-2.38]},vol:{day:{sun:.32,lan:0,fire:.03},night:{sun:.22,lan:.045,fire:.045}},dust:[[-2.6,.1,-4.35],[2.6,2.8,-.05]]},
+    sunWin:{min:[2.68,.6,-3.97],max:[2.92,2.62,-2.38]},view:{yaw:75,pitch:[-32,43],gain:{day:.8,night:.62}},vol:{day:{sun:.022,lan:0,fire:.03},night:{sun:.05,lan:0,fire:.045}},dust:[[-2.6,.1,-4.35],[2.6,2.8,-.05]]},
   hall:{overview:{pos:[.35,1.75,-.6],look:[0,1.9,-14],fov:60},focusFov:42,focusDist:1.25,window:{z:-14,x0:-1.7,x1:1.7,y0:.95,spring:6},
     hint:'Scroll or drag to walk · click a book · <kbd>←</kbd> <kbd>→</kbd> browse · <kbd>Esc</kbd> back',grade:{contrast:.1,vig:.42}},
 }[SCENE];
@@ -162,7 +186,10 @@ let loadN=0,loadT=1;const tick=()=>{loadN++;const b=$('bar');if(b)b.style.transf
 // a slow or failed feed leaves the desk with the "nothing yet" letter rather than holding up the room
 const POSTS=!CFG.desk?Promise.resolve([]):(window.__POSTS__?Promise.resolve(window.__POSTS__):Promise.race([fetch('/api/writing').then(r=>r.ok?r.json():null),new Promise(r=>setTimeout(r,4000,null))]))
   .then(d=>Array.isArray(d?.posts)?d.posts.filter(p=>p&&p.title&&/^https:\/\//.test(p.url)):[]).catch(()=>[]);
-const [DATA,META]=await Promise.all([window.__BOOKS__||fetch('/data/books.json').then(r=>r.json()),window.__META__||fetch(ASSET('meta.json')).then(r=>r.json())]);
+// a dropped request is asked for twice more before the room gives up
+const again=f=>async(...a)=>{for(let i=0;;i++)try{return await f(...a)}catch(e){if(i>1)throw e;await new Promise(r=>setTimeout(r,600*(i+1)))}};
+const getJSON=again(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()}));
+const [DATA,META]=await Promise.all([window.__BOOKS__||getJSON('/data/books.json'),window.__META__||getJSON(ASSET('meta.json'))]);
 const COV=window.__COVERS__,COVL=window.__COVERS_L__||COV;
 // the shelf shows the small covers; the large one loads only for the book in hand
 const coverURL=(id,large=false)=>(large?COVL:COV)?.[id]||`/covers/${large?'large/':''}${id}.webp`;
@@ -207,7 +234,7 @@ let variant=TEST?.variant||TEST?.shots?.[0]?.variant||(THEME==='light'?'day':THE
 if(!VARS.includes(variant))variant=VARS[0];
 const texLoader=new THREE.TextureLoader();
 const hdrLoader=new HDRLoader();
-function loadTex(name){return new Promise((res,rej)=>texLoader.load(ASSET(name),t=>{t.flipY=false;t.colorSpace=THREE.NoColorSpace;t.anisotropy=maxAniso;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;tick();res(t)},undefined,rej))}
+const loadTex=again(name=>new Promise((res,rej)=>texLoader.load(ASSET(name),t=>{t.flipY=false;t.colorSpace=THREE.NoColorSpace;t.anisotropy=maxAniso;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;tick();res(t)},undefined,rej)));
 const varCache={};
 const BLACK=(()=>{const t=new THREE.DataTexture(new Uint8Array(4),1,1);t.needsUpdate=true;return t})();
 // live flicker: per group (fire, lantern, candle) multiplier minus one; the baked share maps say how much of each
@@ -218,16 +245,17 @@ async function loadVariant(v){
   const sfx=SMALL?'_h':'';
   const pages=Promise.all([...Array(META.pages).keys()].map(p=>loadTex(`${v}_p${p}${sfx}.webp`)));
   const bg=loadTex(`${v}_bg.webp`).then(t=>{t.flipY=true;t.needsUpdate=true;t.wrapS=THREE.RepeatWrapping;return t});
-  const probes=Promise.all(Object.keys(META.probes).map(k=>hdrLoader.loadAsync(ASSET(`probes/${v}_${k}.hdr`)).then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;const e=pmrem.fromEquirectangular(t).texture;t.dispose();tick();return [k,e]})));
+  const view=CFG.view?again(()=>new Promise((res,rej)=>texLoader.load(ASSET(`${v}_view${sfx}.webp`),t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;tick();res(t)},undefined,rej)))():BLACK;
+  const probes=Promise.all(Object.keys(META.probes).map(k=>again(()=>hdrLoader.loadAsync(ASSET(`probes/${v}_${k}.hdr`)))().then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;const e=pmrem.fromEquirectangular(t).texture;t.dispose();tick();return [k,e]})));
   const room=META.room?loadRoom(v):null;
   const flick=Promise.all([...Array(META.pages).keys()].map(p=>META.flicker?(SMALL?loadTex(`${v}_f${p}_h.webp`).catch(()=>loadTex(`${v}_f${p}.webp`)):loadTex(`${v}_f${p}.webp`)).catch(()=>BLACK):BLACK));
-  varCache[v]={pages:await pages,bg:await bg,probes:Object.fromEntries(await probes),room:await room,flick:await flick};
+  varCache[v]={pages:await pages,bg:await bg,view:await view,probes:Object.fromEntries(await probes),room:await room,flick:await flick};
   return varCache[v];
 }
 const DECODE=`vec3 dec(vec3 c){vec3 t=pow(max(c,vec3(0.)),vec3(2.2));return t/max(1.-t,vec3(.004));}`;
 // room reflection probe: 8-bit encoded equirect -> half-float -> PMREM (rows flipped like the HDR probes)
 const HALF=(()=>{const h=new Uint16Array(256);for(let i=0;i<256;i++){const t=Math.pow(i/255,2.2);h[i]=THREE.DataUtils.toHalfFloat(t/Math.max(1-t,.004))}return h})();
-async function loadRoom(v){const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=ASSET(`${v}_room.webp`)});
+async function loadRoom(v){const img=await again(()=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=ASSET(`${v}_room.webp`)}))();
   const W=img.width,H=img.height,[c,g]=canvas(W,H);g.drawImage(img,0,0);const px=g.getImageData(0,0,W,H).data,out=new Uint16Array(W*H*4),one=THREE.DataUtils.toHalfFloat(1);
   for(let y=0;y<H;y++){const r=(H-1-y)*W*4,o=y*W*4;for(let x=0;x<W*4;x+=4){out[o+x]=HALF[px[r+x]];out[o+x+1]=HALF[px[r+x+1]];out[o+x+2]=HALF[px[r+x+2]];out[o+x+3]=one}}
   const t=new THREE.DataTexture(out,W,H,THREE.RGBAFormat,THREE.HalfFloatType);t.mapping=THREE.EquirectangularReflectionMapping;t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;
@@ -247,18 +275,20 @@ function bakedMaterial(tex){
 // room reflections scaled by how much light the atlas says reaches the point.
 const ROOM=META.room?{p:VA(META.room.p),min:VA(META.room.min),max:VA(META.room.max)}:null;
 const ALB={},RGH={};
-function loadRep(n,cs){return new Promise((res,rej)=>texLoader.load(ASSET(n),t=>{t.flipY=false;t.colorSpace=cs;t.wrapS=t.wrapT=THREE.RepeatWrapping;
-  t.anisotropy=maxAniso;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;res(t)},undefined,rej))}
+const loadRep=again((n,cs)=>new Promise((res,rej)=>texLoader.load(ASSET(n),t=>{t.flipY=false;t.colorSpace=cs;t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  t.anisotropy=maxAniso;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;res(t)},undefined,rej)));
 async function loadAlb(k){[ALB[k],RGH[k]]=await Promise.all([loadRep(`tex/${k}${SMALL?'_h':''}.webp`,THREE.SRGBColorSpace),loadRep(`tex/${k}_r.webp`,THREE.NoColorSpace)]);tick()}
 function cubeDefs(t){const H=t.image.height,mm=Math.log2(H)-2;return {ENVMAP_TYPE_CUBE_UV:'',CUBEUV_TEXEL_WIDTH:1/(3*Math.max(Math.pow(2,mm),112)),CUBEUV_TEXEL_HEIGHT:1/H,CUBEUV_MAX_MIP:mm.toFixed(1)}}
 const SCENE_VS=`
 #ifndef USE_UV1
 attribute vec2 uv1;
 #endif
-varying vec2 vUv,vUv1;varying vec3 vPos,vNrm;
+varying vec2 vUv;centroid varying vec2 vUv1;centroid varying vec3 vPos,vNrm;
 void main(){vUv=uv;vUv1=uv1;vec4 w=modelMatrix*vec4(position,1.);vPos=w.xyz;vNrm=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`;
 const SCENE_FS=`uniform sampler2D a,b,alb,rgh,envA,envB,fa,fb;uniform float k,gain,rough0,spec,coat,coatRough,albL;uniform vec2 psz;uniform vec3 fk;
-uniform vec3 tint,f0c,roomP,roomMin,roomMax;varying vec2 vUv,vUv1;varying vec3 vPos,vNrm;
+uniform vec3 tint,f0c,roomP,roomMin,roomMax;varying vec2 vUv;
+// thin bevels cover part of a pixel; interpolated past the triangle's edge they would read the neighbouring atlas island
+centroid varying vec2 vUv1;centroid varying vec3 vPos,vNrm;
 #include <common>
 #include <cube_uv_reflection_fragment>
 ${DECODE}
@@ -296,12 +326,16 @@ void main(){
   vec3 Fs=F0*ab.x+ab.y;
 #ifdef CLS_BAKED
   float irr=lum(L)/max(albL,.05);
+  // brass right beside a bulb is far brighter in red than blue and would bloom red; the bulbs themselves are nearer white
+  {float m=max(L.r,max(L.g,L.b));L=mix(L,L/(1.+.8*L),smoothstep(.75,.9,1.-min(L.r,min(L.g,L.b))/max(m,1e-4))*smoothstep(.5,1.5,m));}
 #else
   float irr=lum(L);
 #endif
   float so=clamp(irr/max(lum(env(N,1.)),1e-4),0.,1.3);
 #if defined(CLS_MTEX)||defined(CLS_METAL)
-  vec3 col=E*Fs*so;
+  // the atlas holds what the metal received from nearby lamps, which the one room probe cannot reflect
+  // (rolled off per channel: right beside a bulb the atlas saturates, red first)
+  vec3 col=E*Fs*so+L/(1.+.5*L)*F0*mix(.18,.62,r);
 #else
   vec3 col=base*L*(1.-Fs)+E*Fs*so;
 #endif
@@ -320,21 +354,27 @@ function sceneMaterial(k,V0){if(sceneMats[k])return sceneMats[k];const d=META.ma
     coat:{value:d.coat||0},coatRough:{value:d.coatRough??.1},albL:{value:d.albL??.5},roomP:{value:ROOM.p},roomMin:{value:ROOM.min},roomMax:{value:ROOM.max},
     fa:{value:V0.flick[d.page]},fb:{value:V0.flick[d.page]},fk:FKU}});
   m.userData.page=d.page;bakedMats.push(m);return sceneMats[k]=m}
-const skyMat=new THREE.ShaderMaterial({uniforms:{a:{value:null},b:{value:null},k:{value:0},gain:{value:1}},side:THREE.BackSide,depthWrite:false,
+// the sky is a low-resolution panorama; what the window looks out on is a sharp sector of it, vw = half yaw, pitch range
+const VW=CFG.view,VWG=v=>VW?.gain[v]??0,RAD=Math.PI/180;
+const skyMat=new THREE.ShaderMaterial({uniforms:{a:{value:null},b:{value:null},k:{value:0},gain:{value:1},va:{value:BLACK},vb:{value:BLACK},ga:{value:0},gb:{value:0},
+  vw:{value:VW?V(VW.yaw*RAD,VW.pitch[0]*RAD,VW.pitch[1]*RAD):V(1,0,1)}},side:THREE.BackSide,depthWrite:false,
   vertexShader:`varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform sampler2D a,b;uniform float k,gain;varying vec3 vDir;${DECODE}
-    void main(){vec3 d=normalize(vDir);vec2 uv=vec2(atan(d.z,d.x)*0.15915494+.5,asin(clamp(d.y,-1.,1.))*0.31830989+.5);
-    vec3 x=dec(texture2D(a,uv).rgb);if(k>0.)x=mix(x,dec(texture2D(b,uv).rgb),k);gl_FragColor=vec4(x*gain,1.);
+  fragmentShader:`uniform sampler2D a,b,va,vb;uniform float k,gain,ga,gb;uniform vec3 vw;varying vec3 vDir;${DECODE}
+    vec3 at(sampler2D t,sampler2D s,float g,vec2 uv,vec2 q){vec3 c=dec(textureLod(t,uv,0.).rgb);
+      return g>0.&&q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.?textureLod(s,q,0.).rgb*g:c;}
+    void main(){vec3 d=normalize(vDir);float lon=atan(d.z,d.x),lat=asin(clamp(d.y,-1.,1.));
+    vec2 uv=vec2(lon*0.15915494+.5,lat*0.31830989+.5),q=vec2(.5+lon/(2.*vw.x),(lat-vw.y)/(vw.z-vw.y));
+    vec3 x=at(a,va,ga,uv,q);if(k>0.)x=mix(x,at(b,vb,gb,uv,q),k);gl_FragColor=vec4(x*gain,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     }`});
 const sky=new THREE.Mesh(new THREE.SphereGeometry(60,48,24),skyMat);sky.renderOrder=-1;scene.add(sky);
 
 // three more steps after the downloads: the fire and window light set-up, shader compiles, the first frame
-loadT=3+META.pages*(META.flicker?2:1)+1+Object.keys(META.probes).length+DATA.books.length+2+(META.room?1:0)+Object.keys(META.texs||{}).length+(META.hands?.length?1:0)+(META.hearth?4:0);
+loadT=3+META.pages*(META.flicker?2:1)+1+(CFG.view?1:0)+Object.keys(META.probes).length+DATA.books.length+2+(META.room?1:0)+Object.keys(META.texs||{}).length+(META.hands?.length?1:0)+(META.hearth?4:0);
 const draco=new DRACOLoader().setDecoderPath(window.__DRACO__||'/study/lib/draco/');
 const gltfLoader=new GLTFLoader().setDRACOLoader(draco);
-const loadGLB=n=>new Promise((res,rej)=>gltfLoader.load(ASSET(n),g=>{tick();res(g)},undefined,rej));
+const loadGLB=again(n=>new Promise((res,rej)=>gltfLoader.load(ASSET(n),g=>{tick();res(g)},undefined,rej)));
 const HEARTH=META.hearth&&CFG.hearth?Promise.all([loadGLB('hearth.glb'),...['f','m','e'].map(k=>loadTex(`hearth_${k}${SMALL?'_h':''}.webp`))]).catch(()=>null):null;
 let HEARTH_U=null;
 const [VAR0,glb,cut,live]=await Promise.all([loadVariant(variant),loadGLB('scene.glb'),META.cutouts?.length?loadGLB('cutouts.glb').catch(()=>null):null,
@@ -353,7 +393,14 @@ if(HEARTH&&await HEARTH){const [hw,,y1,z]=CFG.hearth.open,fb=new THREE.Box3(V(-h
     const P=g.attributes.position,inn=new Uint8Array(P.count);for(let i=0;i<P.count;i++)inn[i]=fb.containsPoint(v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld));
     const keep=[];for(let t=0;t<I.count;t+=3){const a=I.getX(t),b=I.getX(t+1),c=I.getX(t+2);if(!(inn[a]&&inn[b]&&inn[c]))keep.push(a,b,c)}
     if(keep.length<I.count){if(keep.length)g.setIndex(keep);else o.visible=false}}}
-skyMat.uniforms.a.value=skyMat.uniforms.b.value=VAR0.bg;
+// the bake's ground outside only kept light off the ceiling; seen through the window it would cover the view
+if(CFG.view&&ROOM){const lim=ROOM.max.x+.45,v=V();for(const o of bakedMeshes){const g=o.geometry,I=g.index,P=g.attributes.position;if(!I)continue;
+  const out=new Uint8Array(P.count);for(let i=0;i<P.count;i++)out[i]=v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld).x>lim;
+  const keep=[];for(let t=0;t<I.count;t+=3){const a=I.getX(t),b=I.getX(t+1),c=I.getX(t+2);if(!(out[a]||out[b]||out[c]))keep.push(a,b,c)}
+  if(keep.length<I.count){if(keep.length)g.setIndex(keep);else o.visible=false}}
+  // the bake drops the faces hidden between the transom and the casement head; without a backing the sky shows through that joint
+  const j=new THREE.Mesh(new THREE.PlaneGeometry(1.55,.024),new THREE.MeshBasicMaterial({color:0x120a06}));j.position.set(2.83,1.91,-3.175);j.rotation.y=-Math.PI/2;j.raycast=()=>{};scene.add(j)}
+skyMat.uniforms.a.value=skyMat.uniforms.b.value=VAR0.bg;skyMat.uniforms.va.value=skyMat.uniforms.vb.value=VAR0.view;skyMat.uniforms.ga.value=skyMat.uniforms.gb.value=VWG(variant);
 
 // probes (scene-linear, same units as the atlases) light every live object
 const PROBES=Object.fromEntries(Object.entries(META.probes).map(([k,v])=>[k,VA(v)]));
@@ -374,10 +421,13 @@ if(cut){const clear=[];cut.scene.traverse(o=>{if(!o.isMesh)return;const gk=glass
   scene.add(cut.scene)}
 
 // ------------------------------------------------------------------ live books
-const loadImg=src=>new Promise(res=>{const i=new Image();i.decoding='async';i.onload=()=>{tick();res(i)};i.onerror=()=>{tick();res(null)};i.src=src});
+const getImg=again(src=>new Promise((res,rej)=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=src}));
+const loadImg=src=>getImg(src).catch(()=>null).then(i=>{tick();return i});
 const imgs=await Promise.all(DATA.books.map(b=>loadImg(coverURL(b.id))));await FONTS;
 const IMG=Object.fromEntries(DATA.books.map((b,i)=>[b.id,imgs[i]]));
-function avgColor(img,x0=0,w=1){const [c,g]=canvas(1,1);g.drawImage(img,img.width*x0,0,img.width*w,img.height,0,0,1,1);return g.getImageData(0,0,1,1).data}
+// drawn small and averaged here: a browser scaling straight down to one pixel may sample only the middle of the cover
+function avgColor(img,x0=0,w=1){const n=24,[c,g]=canvas(n,n);g.imageSmoothingQuality='high';g.drawImage(img,img.width*x0,0,img.width*w,img.height,0,0,n,n);const d=g.getImageData(0,0,n,n).data,s=[0,0,0];
+  for(let i=0;i<d.length;i++)if(i%4<3)s[i%4]+=d[i];return s.map(v=>Math.round(v/(n*n)))}
 function shrink(img,w){const h=Math.round(w*img.height/img.width);const [c,g]=canvas(w,h);g.drawImage(img,0,0,w,h);return c}
 function spineTex(b,img,t,h,n){const W=128,H=Math.min(1024,Math.round(W*h/(t*1.15)));const [c,g]=canvas(W,H);
   // wraparound art: the cover's leading edge at the spine's own proportions, softened so no cover lettering shows
@@ -411,6 +461,14 @@ function exLibrisTex(){const W=420,H=640,[c,g]=canvas(W,H);g.fillStyle='#1f3247'
   g.strokeStyle='rgba(214,180,110,.55)';g.lineWidth=2;g.strokeRect(24,24,W-48,H-48);g.strokeRect(34,34,W-68,H-68);
   g.fillStyle='rgba(214,180,110,.8)';g.textAlign='center';g.font='italic 400 30px "Cormorant Garamond", Georgia, serif';g.fillText('Ex Libris',W/2,H*.45);
   g.font='600 40px "Cormorant Garamond", Georgia, serif';g.fillText('N · N',W/2,H*.56);noise(g,W,H,10);return ctex(c)}
+function star(g,x,y,r){g.save();g.translate(x,y);
+  for(let i=0;i<16;i++){const len=i%2?r*.55:i%4?r*.82:r;g.beginPath();g.moveTo(-r*.084,0);g.lineTo(0,-len);g.lineTo(r*.084,0);g.closePath();g.stroke();g.rotate(Math.PI/8)}
+  for(const k of [.15,.68,.72,1.05]){g.beginPath();g.arc(0,0,r*k,0,Math.PI*2);g.stroke()}g.restore()}
+// the back board: gilt rules and a compass on the cover's own colour, drawn when a book is first turned over
+function backTex(e){const W=SMALL?384:640,H=Math.round(W*e.h/e.d),[c,g]=canvas(W,H);g.fillStyle='#'+e.back.color.getHexString();g.fillRect(0,0,W,H);
+  g.strokeStyle='#cdab6b';g.fillStyle='#ebce91';g.lineWidth=W*.0025;for(const f of [.05,.063])g.strokeRect(W*f,W*f,W*(1-2*f),H-W*f*2);
+  star(g,W/2,H*.42,W*.2);g.textAlign='center';g.font=`600 ${W*.054}px "Cormorant Garamond", Georgia, serif`;g.fillText(SERIES[e.sid].name,W/2,H*.66,W*.77);
+  g.font=`italic 400 ${W*.042}px "Cormorant Garamond", Georgia, serif`;g.fillText(`Book ${NUM[e.n-1]||e.n}`,W/2,H*.715);noise(g,W,H,9);return ctex(c)}
 function pagesTex(){const [c,g]=canvas(256,64);g.fillStyle='#e8dcc0';g.fillRect(0,0,256,64);for(let x=0;x<256;x++){g.fillStyle=`rgba(110,85,50,${rr(.02,.16)})`;g.fillRect(x,0,1,64)}return ctex(c)}
 const M_end=new THREE.MeshStandardMaterial({map:exLibrisTex(),roughness:.85});
 const M_paper=new THREE.MeshStandardMaterial({color:0xefe5cf,roughness:.9});
@@ -442,7 +500,7 @@ for(const mb of META.books){
   const mats=[cover,edge,back,spine,page];
   for(const m of mats)useProbe(m,mb.probe);
   const outL=mb.out==='z'?V(0,0,1):V(1,0,0);
-  const e={b,n,N,sid:b.series,g,pivot,front,cover,page,mats,lo,t,h,d,probe:mb.probe,out:mb.out,outW:outL.clone().applyQuaternion(g.quaternion),
+  const e={b,n,N,sid:b.series,g,pivot,front,cover,page,back,mats,lo,t,h,d,probe:mb.probe,out:mb.out,outW:outL.clone().applyQuaternion(g.quaternion),
     home:{p:g.position.clone(),q:g.quaternion.clone()},hover:0,state:'shelf',hi:null};
   for(const m of [backB,front,pages,sp]){m.userData.entry=e;pickables.push(m)}
   books.push(e);
@@ -547,7 +605,7 @@ if(HC){
   // in the hottest cores. One card spans the pile; it fades out softly where the logs stand in front of it, and the
   // flame base fades in above the top log, where the root of each tongue would otherwise sit as a bright seam.
   const FF=META.fireflip,U={time:flameU.time,inten:{value:1},fb:{value:BLACK},fr:{value:new THREE.Vector4()},tDepth:{value:BLACK},nf:{value:new THREE.Vector2(.05,50)},res:{value:new THREE.Vector2(1,1)}};
-  const img=FF?await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=ASSET(SMALL&&FF.half?'fire_flip_h.webp':'fire_flip.webp')}):null;
+  const img=FF?await getImg(ASSET(SMALL&&FF.half?'fire_flip_h.webp':'fire_flip.webp')).catch(()=>null):null;
   if(img){const [,g]=canvas(img.width,img.height);g.drawImage(img,0,0);const px=g.getImageData(0,0,img.width,img.height).data,r8=new Uint8Array(img.width*img.height);
     for(let i=0;i<r8.length;i++)r8[i]=px[i*4];
     const t=new THREE.DataTexture(r8,img.width,img.height,THREE.RedFormat,THREE.UnsignedByteType);t.unpackAlignment=1;t.generateMipmaps=true;
@@ -947,17 +1005,17 @@ let switching=false;
 async function setVariant(v,store=true){if(v===variant||switching||!META.variants[v])return;switching=true;themeLabel(v);
   let T;try{T=await loadVariant(v)}catch{themeLabel(variant);switching=false;return}const from=variant;
   // each atlas uploads on first use; one a frame keeps the fade from stalling at its start
-  for(const t of [...T.pages,...T.flick,T.bg])if(t!==BLACK){renderer.initTexture(t);await new Promise(r=>requestAnimationFrame(r))}
-  for(const m of bakedMats){m.uniforms.b.value=T.pages[m.userData.page];if(m.uniforms.envB)m.uniforms.envB.value=T.room;if(m.uniforms.fb)m.uniforms.fb.value=T.flick[m.userData.page]}skyMat.uniforms.b.value=T.bg;
+  for(const t of [...T.pages,...T.flick,T.bg,T.view])if(t!==BLACK){renderer.initTexture(t);await new Promise(r=>requestAnimationFrame(r))}
+  for(const m of bakedMats){m.uniforms.b.value=T.pages[m.userData.page];if(m.uniforms.envB)m.uniforms.envB.value=T.room;if(m.uniforms.fb)m.uniforms.fb.value=T.flick[m.userData.page]}skyMat.uniforms.b.value=T.bg;skyMat.uniforms.vb.value=T.view;skyMat.uniforms.gb.value=VWG(v);
   volFrom(from,v);
   const e0=exposure,e1=Math.pow(2,META.variants[v].exposure);let swapped=false;
   await tween(1.8,k=>{for(const m of bakedMats)m.uniforms.k.value=k;skyMat.uniforms.k.value=k;exposure=e0*Math.pow(e1/e0,k);renderer.toneMappingExposure=exposure;mixLights(from,v,k);
     applyVariantLook(k<.5?from:v,Math.abs(1-2*k));volMix(k);
     if(!swapped&&k>=.5){swapped=true;variant=v;for(const m of probeUsers){m.envMap=T.probes[m.userData.probe];m.needsUpdate=true}}});
-  for(const m of bakedMats){m.uniforms.a.value=m.uniforms.b.value;if(m.uniforms.envA)m.uniforms.envA.value=m.uniforms.envB.value;if(m.uniforms.fa)m.uniforms.fa.value=m.uniforms.fb.value;m.uniforms.k.value=0}volTo(v);skyMat.uniforms.a.value=T.bg;skyMat.uniforms.k.value=0;
+  for(const m of bakedMats){m.uniforms.a.value=m.uniforms.b.value;if(m.uniforms.envA)m.uniforms.envA.value=m.uniforms.envB.value;if(m.uniforms.fa)m.uniforms.fa.value=m.uniforms.fb.value;m.uniforms.k.value=0}volTo(v);skyMat.uniforms.a.value=T.bg;skyMat.uniforms.va.value=T.view;skyMat.uniforms.ga.value=VWG(v);skyMat.uniforms.k.value=0;
   variant=v;applyVariantLook(v);if(store)try{localStorage.theme=v==='day'?'light':'dark'}catch{}
   // a phone frees the GPU copies of the theme it left; the images stay, so switching back uploads them again
-  if(SMALL){const C=varCache[from];for(const t of [...C.pages,...C.flick,C.bg])if(t!==BLACK)t.dispose()}
+  if(SMALL){const C=varCache[from];for(const t of [...C.pages,...C.flick,C.bg,C.view])if(t!==BLACK)t.dispose()}
   switching=false}
 $('bTheme').onclick=()=>setVariant(variant==='day'?'night':'day');
 
@@ -1045,6 +1103,19 @@ setRigInstant(OVERVIEW);
 
 // ------------------------------------------------------------------ interaction
 const state={mode:'overview',series:null,cur:null,open:false,busy:false,letter:null};
+// catalog: the shelf as a searchable list; choosing a title takes that book down
+const catalog=$('catalog'),query=$('query');
+const entries=books.map(e=>{const s=SERIES[e.sid],b=document.createElement('button');
+  b.innerHTML=`<img alt="" loading="lazy" width="36" height="54" src="${esc(coverURL(e.b.id))}"><span>${esc(e.b.title)}<small>${esc(s.name)} ${e.n} · ${esc(s.author)}</small></span>`;
+  b.onclick=async()=>{if(state.busy)return;catalog.close();if(state.cur!==e)await present(e);$('bOpen').focus({preventScroll:true})};
+  return {b,text:[e.b.title,s.name,s.author,...(s.tags||[])].join(' ').toLowerCase()}});
+function filterCatalog(){const words=query.value.trim().toLowerCase().split(/\s+/),hits=entries.filter(x=>words.every(w=>x.text.includes(w)));
+  $('results').replaceChildren(...hits.map(x=>x.b));$('results').scrollTop=0;$('catCount').textContent=hits.length===1?'1 book':`${hits.length} books`;
+  if(!hits.length)$('results').innerHTML='<p>No matching books.</p>'}
+function openCatalog(){if(state.busy||inspection.active||catalog.open)return;query.value='';filterCatalog();catalog.showModal();if(matchMedia('(pointer:fine)').matches)query.focus()}
+$('bFind').onclick=openCatalog;$('catClose').onclick=()=>catalog.close();query.oninput=filterCatalog;
+query.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing)$('results').querySelector('button')?.click()};
+catalog.onclick=ev=>{if(ev.target===catalog)catalog.close()};
 const chips={};
 for(const sid of SERIES_ORDER){const s=SERIES[sid];const b=document.createElement('button');b.className='btn';b.innerHTML=`${esc(s.name)}<b>${BY_SERIES[sid].length}</b>`;b.setAttribute('aria-label',`${s.name}, ${BY_SERIES[sid].length} books`);b.onclick=()=>focusSeries(sid);$('series').appendChild(b);chips[sid]=b}
 function markChips(){for(const k in chips){chips[k].classList.toggle('on',k===state.series);chips[k].setAttribute('aria-pressed',k===state.series)}
@@ -1100,8 +1171,9 @@ function flight(e,T,p0){const h=V(e.outW.x,0,e.outW.z).normalize(),s=e.home.p.cl
 function hiRes(e){if(e.hi)return;e.hi=true;const tok=e.hiTok=(e.hiTok||0)+1;
   const set=img=>{if(!img||!e.hi||tok!==e.hiTok)return;const t=new THREE.Texture(img);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;t.needsUpdate=true;e.hiT?.dispose();e.hiT=t;e.cover.map=t;e.cover.needsUpdate=true};
   loadImg(coverURL(e.b.id,true)).then(set)}
-// a phone keeps only the large cover in hand
-function loRes(e){if(!SMALL||!e.hi)return;e.hi=false;if(e.hiT){e.cover.map=e.lo;e.cover.needsUpdate=true;e.hiT.dispose();e.hiT=null}}
+// back on the shelf a book drops its back-board drawing, and on a phone its large cover too
+function loRes(e){if(e.back.map){e.back.map.dispose();e.back.map=null;e.back.color.copy(e.backC);e.back.needsUpdate=true}for(const m of e.mats)m.envMapIntensity=1;
+  if(!SMALL||!e.hi)return;e.hi=false;if(e.hiT){e.cover.map=e.lo;e.cover.needsUpdate=true;e.hiT.dispose();e.hiT=null}}
 function bez(a,b,c,d,k,out){const u=1-k;return out.set(0,0,0).addScaledVector(a,u*u*u).addScaledVector(b,3*u*u*k).addScaledVector(c,3*u*k*k).addScaledVector(d,k*k*k)}
 function setProbe(e,key){for(const m of e.mats){if(m.userData.probe!==key){m.userData.probe=key;m.envMap=varCache[variant].probes[key];m.needsUpdate=true}}}
 const viewProbe=e=>RH&&PROBES.probe_rehal?'probe_rehal':nearestProbe(spose(e.sid,e).pos,VIEW_PROBES.length?VIEW_PROBES:Object.keys(PROBES));
@@ -1120,6 +1192,29 @@ async function present(e){if(state.busy)return;
   let sw=false;
   await tween(1.3,k=>{e.g.position.copy(bez(p0,p1,p2,T.pos,k,tmp));e.g.quaternion.slerpQuaternions(q0,T.q,smooth(.12,.92,k));if(!sw&&k>.35){sw=true;setProbe(e,viewProbe(e))}});
   e.state='presented';state.busy=false}
+// Inspecting lifts the book off the stand to the middle of the view, where a drag turns it. blend 0 is the stand, 1 the hand.
+const inspection={active:false,yaw:0,pitch:0,ty:0,tp:0,blend:0};
+function inspectionCamera(){const k=inspection.blend;if(!RH||!k)return rig.film;
+  const eye=RH.line.clone().addScaledVector(RH.A,-.9).addScaledVector(RH.U,.96),aim=RH.line.clone().addScaledVector(RH.U,.81);
+  camera.position.lerp(eye,k);camera.quaternion.slerp(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(eye,aim,V(0,1,0))),k);return rig.film*(1-k)}
+function positionInHand(e){const a=inspection,half=Math.tan(camera.fov*Math.PI/360),margin=Math.min(.42,110/app.clientHeight);
+  const fwd=V(0,0,-1).applyQuaternion(camera.quaternion),up=V(0,1,0).applyQuaternion(camera.quaternion);
+  const D=Math.max(e.h/(2*half*(.84-margin)),Math.hypot(e.d,e.t)/(1.54*half*camera.aspect))+.035;
+  const pos=camera.position.clone().addScaledVector(fwd,D).addScaledVector(up,D*half*margin*.75);
+  const q=camera.quaternion.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(a.pitch,a.yaw-Math.PI/2,0,'XYZ')));
+  for(const m of e.mats)m.envMapIntensity=1+a.blend*.7;
+  e.g.position.lerpVectors(e.T.pos,pos,a.blend);if(RH)e.g.position.y+=.22*Math.sin(Math.PI*a.blend);
+  e.g.quaternion.slerpQuaternions(e.T.q,q,smooth(.28,1,a.blend))}
+async function inspect(){const e=state.cur,a=inspection;if(!e||state.busy||a.active)return;if(state.open)await setOpen(false);
+  if(e.state!=='presented')return;state.busy=true;if(!e.back.map){e.backC=e.back.color.clone();e.back.map=backTex(e);e.back.color.set(0xffffff);e.back.needsUpdate=true}
+  Object.assign(a,{active:true,yaw:0,pitch:0,ty:0,tp:0,blend:0});app.classList.add('inspecting');$('turn').hidden=false;$('bFlip').focus({preventScroll:true});
+  await tween(.9,k=>{a.blend=k;positionInHand(e)});state.busy=false}
+async function lower(){const e=state.cur,a=inspection;if(!a.active||state.busy)return;state.busy=true;
+  // the shortest way home from however many turns the book has made
+  const turn=Math.round(a.yaw/(2*Math.PI))*2*Math.PI;a.yaw-=turn;a.ty=a.yaw;a.tp=a.pitch;
+  await tween(.8,k=>{a.blend=1-k;positionInHand(e)});a.active=false;state.busy=false;app.classList.remove('inspecting');$('turn').hidden=true;$('bInspect').focus({preventScroll:true})}
+$('bInspect').onclick=inspect;$('bLower').onclick=lower;
+$('bFlip').onclick=()=>{inspection.ty=(Math.round(inspection.ty/Math.PI)+1)*Math.PI;inspection.tp=0};
 async function setOpen(open){const e=state.cur;if(!e||e.state!=='presented'||state.open===open||state.busy)return;state.busy=true;state.open=open;$('bOpen').textContent=open?'Close':'Open';
   const r0=e.pivot.rotation.y,r1=open?(RH?-(RH.openA+Math.asin(Math.min(.3,e.t*Math.cos(2*RH.th)/e.d))):-Math.PI*.94):0;const g0=e.g.position.clone(),g1=RH?e.T.pos.clone():e.T.pos.clone().addScaledVector(e.T.right,open?e.d*.5:0);
   await tween(1.15,k=>{e.pivot.rotation.y=r0+(r1-r0)*k;e.g.position.lerpVectors(g0,g1,k)});state.busy=false}
@@ -1142,7 +1237,9 @@ function hidePanel(){const P=$('panel');if(P.contains(document.activeElement))pa
 $('bOpen').onclick=()=>setOpen(!state.open);$('bBack').onclick=()=>returnBook(state.cur);$('bPrev').onclick=()=>step(-1);$('bNext').onclick=()=>step(1);
 function stepSeries(dir){if(state.cur){step(dir);return}const i=state.series?SERIES_ORDER.indexOf(state.series):(dir>0?-1:SERIES_ORDER.length);const j=i+dir;
   if(j<0||j>=SERIES_ORDER.length){overview();return}focusSeries(SERIES_ORDER[j])}
-addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey)return;const onBody=document.activeElement===document.body;
+addEventListener('keydown',ev=>{if(catalog.open||ev.altKey||ev.ctrlKey||ev.metaKey)return;const onBody=document.activeElement===document.body;
+  if(inspection.active){if(ev.key==='Escape')lower();else if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();inspection.ty+=ev.key==='ArrowRight'?.35:-.35}return}
+  if(ev.key==='/'){ev.preventDefault();openCatalog();return}
   if(ev.key==='Escape'||ev.key==='ArrowUp'){if(state.letter)putBack(state.letter);else if(state.open)setOpen(false);else if(state.cur)returnBook(state.cur);else if(state.mode==='focus'||state.mode==='desk')overview()}
   else if(ev.key==='ArrowRight'){if(state.letter)stepLetter(1);else stepSeries(1)}else if(ev.key==='ArrowLeft'){if(state.letter)stepLetter(-1);else stepSeries(-1)}
   else if(ev.key==='t'||ev.key==='T'){setVariant(variant==='day'?'night':'day')}
@@ -1158,15 +1255,16 @@ const cvs=renderer.domElement;const par=new THREE.Vector2(),parT=new THREE.Vecto
 cvs.addEventListener('webglcontextrestored',()=>location.reload());
 cvs.addEventListener('pointermove',ev=>{const r=cvs.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);parT.set(ndc.x,ndc.y);tip.style.transform=`translate(${ev.clientX-r.left+14}px,${ev.clientY-r.top+16}px)`;
   if(!drag||drag.multi||ev.pointerId!==drag.id)return;const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)>(ev.pointerType==='mouse'?6:10))drag.moved=true;
+  if(inspection.active){if(drag.moved){inspection.ty=drag.iy+dx*.012;inspection.tp=Math.max(-.85,Math.min(.85,drag.ip+dy*.009))}return}
   if(drag.moved&&!state.cur&&!state.letter){if(ORB&&state.mode==='overview'){ORB.moved=true;ORB.ty=drag.oy+dx*.0034;ORB.tp=Math.max(ORB.pitch0-.42,Math.min(ORB.pitch0+.42,drag.op-dy*.0022))}
     else if(pan.hi>pan.lo){pan.t=Math.max(pan.lo,Math.min(pan.hi,drag.pn-dx*pan.mpp));look.tp=Math.max(-.35,Math.min(.35,drag.p0+dy*.002))}
     else{look.ty=Math.max(-.7,Math.min(.7,drag.y0-dx*.0026));look.tp=Math.max(-.35,Math.min(.35,drag.p0+dy*.002))}}});
 cvs.addEventListener('pointerleave',()=>{ndc.set(9,9);parT.set(0,0)});
 // only the main button drags or picks; a second finger (a pinch) voids the gesture rather than starting another
 cvs.addEventListener('pointerdown',ev=>{$('touchHint')?.classList.add('gone');if(ev.button>0)return;if(!ev.isPrimary){if(drag)drag.multi=true;return}
-  drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,y0:look.ty,p0:look.tp,oy:ORB?.ty,op:ORB?.tp,pn:pan.t,moved:false,multi:false};cvs.setPointerCapture?.(ev.pointerId)});
+  drag={iy:inspection.ty,ip:inspection.tp,id:ev.pointerId,x:ev.clientX,y:ev.clientY,y0:look.ty,p0:look.tp,oy:ORB?.ty,op:ORB?.tp,pn:pan.t,moved:false,multi:false};cvs.setPointerCapture?.(ev.pointerId)});
 cvs.addEventListener('pointercancel',ev=>{if(ev.pointerId===drag?.id)drag=null});
-cvs.addEventListener('pointerup',ev=>{const d=drag;if(!d||ev.pointerId!==d.id)return;drag=null;if(d.multi)return;
+cvs.addEventListener('pointerup',ev=>{const d=drag;if(!d||ev.pointerId!==d.id)return;drag=null;if(d.multi||inspection.active)return;
   // a sideways swipe over the book in hand moves to the next or previous one
   if(d.moved){const dx=ev.clientX-d.x,dy=ev.clientY-d.y;if((state.cur||state.letter)&&Math.abs(dx)>40&&Math.abs(dx)>1.4*Math.abs(dy))(state.letter?stepLetter:step)(dx<0?1:-1);return}
   const r=cvs.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
@@ -1178,7 +1276,7 @@ cvs.addEventListener('pointerup',ev=>{const d=drag;if(!d||ev.pointerId!==d.id)re
   if(state.mode==='focus'||state.mode==='desk')overview()});
 let wheelAcc=0,wheelT=0;
 // a trackpad pinch arrives as a wheel with ctrlKey; it stays the browser's zoom
-cvs.addEventListener('wheel',ev=>{if(ev.ctrlKey)return;ev.preventDefault();if(state.busy||tweens.size)return;wheelAcc+=ev.deltaY;const now=performance.now();if(now-wheelT<700){return}if(Math.abs(wheelAcc)>40){wheelT=now;stepSeries(Math.sign(wheelAcc));wheelAcc=0}},{passive:false});
+cvs.addEventListener('wheel',ev=>{if(ev.ctrlKey)return;ev.preventDefault();if(state.busy||tweens.size||inspection.active)return;wheelAcc+=ev.deltaY;const now=performance.now();if(now-wheelT<700){return}if(Math.abs(wheelAcc)>40){wheelT=now;stepSeries(Math.sign(wheelAcc));wheelAcc=0}},{passive:false});
 
 // a turned phone reframes the series or the reading stand for the new shape, once no book is in flight
 let poseA=app.clientWidth/app.clientHeight,reframe=false;
@@ -1217,14 +1315,16 @@ function update(dt){
   // the unclamped position, so the view sways as far one way as the other.
   const aim=V().copy(camera.position);if(state.mode!=='overview'&&!deskCam)inBox(camera.position);
   camera.lookAt(aim.addScaledVector(fwd,dist).addScaledVector(right,par.x*.05));
-  if(Math.abs(camera.fov-rig.fov)>.01||Math.abs(camera.filmOffset-rig.film)>.01){camera.fov=rig.fov;camera.filmOffset=rig.film;camera.updateProjectionMatrix()}
+  const film=inspectionCamera();
+  if(Math.abs(camera.fov-rig.fov)>.01||Math.abs(camera.filmOffset-film)>.01){camera.fov=rig.fov;camera.filmOffset=film;camera.updateProjectionMatrix()}
+  if(inspection.active){const a=inspection,k=REDUCE||INSTANT?1:1-Math.exp(-15*dt);a.yaw+=(a.ty-a.yaw)*k;a.pitch+=(a.tp-a.pitch)*k;motion+=Math.abs(a.ty-a.yaw)+Math.abs(a.tp-a.pitch);positionInHand(state.cur)}
   sky.position.copy(camera.position);
   hovered=null;
-  if(ndc.x<5&&!state.busy&&!tweens.size&&!drag){ray.setFromCamera(ndc,camera);const en=ray.intersectObjects(pickList(),false)[0]?.object.userData.entry;if(en&&(en.kind==='desk'||en.state==='shelf'||en.state==='desk'))hovered=en}
+  if(ndc.x<5&&!state.busy&&!tweens.size&&!drag&&!inspection.active){ray.setFromCamera(ndc,camera);const en=ray.intersectObjects(pickList(),false)[0]?.object.userData.entry;if(en&&(en.kind==='desk'||en.state==='shelf'||en.state==='desk'))hovered=en}
   for(const e of books){if(e.state!=='shelf')continue;const tg=e===hovered?1:0;if(Math.abs(e.hover-tg)>.001){motion+=.01;e.hover+=(tg-e.hover)*(1-Math.pow(.0005,dt));e.g.position.copy(e.home.p).addScaledVector(e.outW,(e.out==='z'?.06:.025)*e.hover).add(V(0,.006*e.hover,0))}}
   for(const L of letters){if(L.state!=='desk')continue;const tg=L===hovered?1:0;if(Math.abs(L.hover-tg)>.001){motion+=.01;L.hover+=(tg-L.hover)*(1-Math.pow(.0005,dt));L.g.position.copy(L.home.p).add(V(0,.004*L.hover,.024*L.hover))}}
-  if(hovered){if(tipFor!==hovered){tipFor=hovered;tip.innerHTML=hovered.kind==='desk'?'Writing<small>The desk</small>':hovered.kind==='letter'?(hovered.post?`${esc(hovered.post.title)}<small>${esc(fmtDate(hovered.post.date))}</small>`:'Nothing yet<small>Writing</small>'):`${esc(hovered.b.title)}<small>${esc(SERIES[hovered.sid].name)} · ${hovered.n}</small>`}tip.classList.add('on');cvs.style.cursor='pointer'}else{tipFor=null;tip.classList.remove('on');cvs.style.cursor=state.cur||state.letter?'pointer':(drag?.moved?'grabbing':'grab')}
-  if(!RH&&state.cur&&state.cur.state==='presented'&&!state.busy&&!REDUCE){const e=state.cur;const sway=new THREE.Quaternion().setFromEuler(new THREE.Euler(-par.y*.12+Math.sin(t*.7)*.01,par.x*.25,0));e.g.quaternion.copy(e.T.q).multiply(sway)}
+  if(hovered){if(tipFor!==hovered){tipFor=hovered;tip.innerHTML=hovered.kind==='desk'?'Writing<small>The desk</small>':hovered.kind==='letter'?(hovered.post?`${esc(hovered.post.title)}<small>${esc(fmtDate(hovered.post.date))}</small>`:'Nothing yet<small>Writing</small>'):`${esc(hovered.b.title)}<small>${esc(SERIES[hovered.sid].name)} · ${hovered.n}</small>`}tip.classList.add('on');cvs.style.cursor='pointer'}else{tipFor=null;tip.classList.remove('on');cvs.style.cursor=(state.cur||state.letter)&&!inspection.active?'pointer':(drag?.moved?'grabbing':'grab')}
+  if(!RH&&!inspection.active&&state.cur&&state.cur.state==='presented'&&!state.busy&&!REDUCE){const e=state.cur;const sway=new THREE.Quaternion().setFromEuler(new THREE.Euler(-par.y*.12+Math.sin(t*.7)*.01,par.x*.25,0));e.g.quaternion.copy(e.T.q).multiply(sway)}
   {const L=state.letter;if(L?.state==='hand'&&!state.busy&&!REDUCE)L.g.quaternion.copy(L.T.q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-par.y*.06+Math.sin(t*.6)*.006,par.x*.1,0)))}
   {const bs=RH&&state.cur||state.letter?.12:.2;bloom.strength=INSTANT?bs:bloom.strength+(bs-bloom.strength)*(1-Math.pow(.2,dt))}
   flameU.time.value=t;grade.uniforms.time.value=t;
@@ -1247,9 +1347,10 @@ function loop(now){if(!visible||document.hidden){last=now;return}
   const dt=(now-last)/1000;last=lastDraw=now;update(Math.min(dt,.05));composer.render();govern(dt)}
 markChips();
 
-window.__baked={desk:sit,letter:i=>takeLetter(letters[i]),letters,present:i=>present(books[i]),open:()=>setOpen(true),focus:focusSeries,overview,variant:setVariant,books,camera,rig,quality:()=>GOV.lvl};
+window.__baked={desk:sit,inspect,lower,catalog:openCatalog,letter:i=>takeLetter(letters[i]),letters,present:i=>present(books[i]),open:()=>setOpen(true),focus:focusSeries,overview,variant:setVariant,books,camera,rig,quality:()=>GOV.lvl};
 async function applyTest(s){
   if(s.variant&&s.variant!==variant)await setVariant(s.variant,false);
+  if(inspection.active){Object.assign(inspection,{active:false,blend:0});app.classList.remove('inspecting');$('turn').hidden=true}
   if(state.cur){const e=state.cur;e.pivot.rotation.y=0;e.g.position.copy(e.home.p);e.g.quaternion.copy(e.home.q);setProbe(e,e.probe);e.state='shelf';state.cur=null;state.open=false;hidePanel()}
   if(state.letter){const L=state.letter;L.pivot.rotation.x=Math.PI;L.body.position.y=LHH/2;L.g.position.copy(L.home.p);L.g.quaternion.copy(L.home.q);L.state='desk';state.letter=null;hideLetterPanel()}
   state.series=s.series||null;state.mode=s.series?'focus':'overview';markChips();
@@ -1257,7 +1358,7 @@ async function applyTest(s){
   orbitHold=!!(s.pose||s.post);if(ORB){ORB.yaw=ORB.ty=ORB.yaw0+(s.yaw||0);ORB.pitch=ORB.tp=ORB.pitch0+(s.pitch||0)}
   setRigInstant(s.series?spose(s.series):ORB?orbitPose(ORB.yaw,ORB.pitch):OVERVIEW);
   if(s.pose)setRigInstant({pos:VA(s.pose.pos),look:VA(s.pose.look),fov:s.pose.fov||50});
-  if(s.present!=null){const e=books[s.present];await present(e);setRigInstant(RH?rehalPose():spose(e.sid,e));if(s.open)await setOpen(true)}
+  if(s.present!=null){const e=books[s.present];await present(e);setRigInstant(RH?rehalPose():spose(e.sid,e));if(s.open)await setOpen(true);if(s.inspect!=null){await inspect();inspection.ty=s.inspect}}
   deskCam=false;
   if(DESK&&(s.desk||s.letter!=null)){state.mode='desk';deskCam=true;markChips();setRigInstant(deskPose());if(s.letter!=null)await takeLetter(letters[s.letter])}
   if(s.post)setRigInstant({pos:VA(s.post.pos),look:VA(s.post.look),fov:s.post.fov||50});
